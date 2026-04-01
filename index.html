@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAI ChatGPT Wrapper (GitHub Pages)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>OpenAI ChatGPT Wrapper</h1>
+      <p class="subtitle">
+        Enter an API key, chat with an agent, and let the model call HTTP APIs (GET,
+        POST, PUT, PATCH, DELETE, HEAD, OPTIONS) from the browser.
+      </p>
+
+      <section class="panel">
+        <label for="apiKey">OpenAI API Key</label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          <button id="connectBtn">Connect</button>
+        </div>
+        <small>
+          Key is stored in memory only (not persisted). For production, proxy requests
+          through a backend.
+        </small>
+      </section>
+
+      <section class="panel">
+        <label for="systemPrompt">System Prompt</label>
+        <textarea id="systemPrompt" rows="3">You are a helpful AI agent. If an API call is needed, use the call_http_api tool.</textarea>
+      </section>
+
+      <section class="panel">
+        <div id="status" class="status">Not connected</div>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div class="row">
+          <textarea id="userInput" rows="3" placeholder="Ask something..."></textarea>
+        </div>
+        <div class="row actions">
+          <button id="sendBtn" disabled>Send</button>
+          <button id="clearBtn">Clear Chat</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
